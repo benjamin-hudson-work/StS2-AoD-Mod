@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using AngelsOfDelusion.Angels;
 using System.Threading.Tasks;
 using AngelsOfDelusion.Animation;
+using AngelsOfDelusion.Powers;
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -17,6 +19,8 @@ namespace AngelsOfDelusion.Cards;
 /// </summary>
 public sealed class PerfectPitch : AngelsCard
 {
+    public override Angel? AngelTag => Angel.Aria;
+
     public PerfectPitch() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy) { }
 
     protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new DamageVar(16m, ValueProp.Move) };
@@ -28,9 +32,10 @@ public sealed class PerfectPitch : AngelsCard
             .WithLeap(Owner.Creature, new[] { target })
             .WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
             .Execute(choiceContext);
+        if (target.IsAlive) await PowerCmd.Apply<EtherAnomalyPower>(choiceContext, target, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6m);
 
-    public override List<(string, string)>? Localization => new CardLoc("Perfect Pitch", "Deal {Damage:diff()} damage.");
+    public override List<(string, string)>? Localization => new CardLoc("Perfect Pitch", "Deal {Damage:diff()} damage.\nApply 1 [gold]Ether Anomaly[/gold].");
 }
