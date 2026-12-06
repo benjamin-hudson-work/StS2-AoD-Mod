@@ -29,10 +29,14 @@ public sealed class AngelsCharacter : PlaceholderCharacterModel
 
     public override IEnumerable<CardModel> StartingDeck => new CardModel[]
     {
-        ModelDb.Card<StrikeAngels>(), ModelDb.Card<StrikeAngels>(), ModelDb.Card<StrikeAngels>(),
-        ModelDb.Card<StrikeAngels>(), ModelDb.Card<StrikeAngels>(),
-        ModelDb.Card<DefendAngels>(), ModelDb.Card<DefendAngels>(), ModelDb.Card<DefendAngels>(),
-        ModelDb.Card<DefendAngels>(), ModelDb.Card<DefendAngels>(),
+        ModelDb.Card<StrikeAria>(), ModelDb.Card<StrikeAria>(),
+        ModelDb.Card<StrikeSunna>(), ModelDb.Card<StrikeSunna>(),
+        ModelDb.Card<StrikeNangong>(), ModelDb.Card<StrikeNangong>(),
+        ModelDb.Card<DefendAria>(), ModelDb.Card<DefendAria>(),
+        ModelDb.Card<DefendSunna>(), ModelDb.Card<DefendSunna>(),
+        ModelDb.Card<DefendNangong>(), ModelDb.Card<DefendNangong>(),
+        ModelDb.Card<PerfectPitch>(), ModelDb.Card<HaloVolley>(),
+        ModelDb.Card<ChainAttack>(),
     };
 
     public override IReadOnlyList<RelicModel> StartingRelics => new RelicModel[] { ModelDb.Relic<AngelsHalo>() };
